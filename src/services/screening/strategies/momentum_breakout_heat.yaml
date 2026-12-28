@@ -1,0 +1,87 @@
+# Custom strategy: momentum_quality + volume_breakout + capital_heat 三合一
+# Combined from src/services/screening/strategies/{momentum_quality,volume_breakout,capital_heat}.yaml
+name: momentum_breakout_heat
+display_name: 动量突破热度
+description: 趋势质量 + 放量突破 + 资金热度 三合一：动量趋势确认、量能放大突破、资金活跃度确认
+version: "1.0"
+category: momentum
+tags: [momentum, volume, breakout, capital_flow, combined]
+analysis_skills: [bull_trend, volume_breakout]
+style:
+  risk_profile: aggressive
+  holding_period: short_term
+  execution_style: breakout_momentum
+  market_regime: [risk_on, trend, high_volume]
+  capital_profile: high_liquidity
+  ui_badge: 三合一
+
+screening:
+  enabled: true
+  market_scope: [cn]
+  hard_filters:
+    exclude_st: true
+    amount_min: 200000000
+    turnover_rate_min: 2.0
+    volume_ratio_min: 1.5
+    change_pct_min: 1.0
+    change_pct_max: 9.0
+    price_min: 4
+    price_max: 220
+    market_cap_min: 8000000000
+    pe_ttm_min: 0
+    pe_ttm_max: 60
+    pb_min: 0
+    pb_max: 8.0
+    require_price_above_ma20: true
+    signal_score_min: 50
+    macd_status_whitelist: [bullish, neutral]
+    breakout_20d_pct_min: -1.0
+    range_20d_pct_max: 35.0
+    volume_ratio_20d_min: 1.2
+  tech_weight: 0.55
+  factor_weights:
+    momentum: 0.34
+    activity: 0.26
+    liquidity: 0.20
+    stability: 0.12
+    value: 0.08
+  scoring_profile:
+    momentum_chase_start_pct: 6.5
+    momentum_chase_penalty_slope: 12.0
+    activity_ideal_volume_ratio: 3.0
+    activity_high_volume_ratio: 8.5
+    activity_ideal_turnover_rate: 6.0
+    activity_high_turnover_rate: 20.0
+    stability_hot_change_pct: 8.0
+    theme_heat_overheat_score: 92.0
+    theme_heat_overheat_penalty_slope: 0.35
+  risk_profile:
+    chase_change_pct: 8.5
+    abnormal_volume_ratio: 7.5
+    high_turnover_rate: 20.0
+    weak_signal_score: 55.0
+  portfolio_profile:
+    max_same_bucket: 1
+    concentration_penalty: 4.5
+    buckets:
+      金融: [券商, 银行, 保险]
+      消费: [白酒, 食品, 家电, 零售, 消费]
+      AI算力: [AI算力, 算力, 数据中心, 服务器, 光模块]
+      新能源: [新能源, 光伏, 锂电, 电池, 储能]
+      周期: [钢铁, 煤炭, 有色, 化工]
+      公用事业: [电力, 燃气, 水务, 环保, 公用事业]
+      机器人: [机器人, 减速器, 执行器, 伺服]
+      航运港口: [港口, 航运, 港务]
+  scorecard_profile:
+    capital_confirmed_bonus: 2.4
+    volume_spike_ratio: 8.0
+    hot_money_activity_min: 95.0
+    hot_money_penalty: 1.5
+    value_quality_bonus: 1.8
+  ranking_hints: |
+    优先关注：
+    1. 站上 MA20 且当日放量，量比/换手同步放大但未极端过热
+    2. 资金热度与价格表现同步，不是孤立脉冲
+    3. 突破前有横盘整理，且估值质量不过高（PE/PB 在合理区间）
+    4. 多策略共振（趋势质量 + 放量突破 + 资金热度）信号更佳
+  max_output: 5
