@@ -62,6 +62,8 @@ jobs:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           WECHAT_WEBHOOK_URL: ${{ secrets.WECHAT_WEBHOOK_URL }}
           SERVERCHAN3_SENDKEY: ${{ secrets.SERVERCHAN3_SENDKEY }}
+          CUSTOM_WEBHOOK_URLS: "https://sctapi.ftqq.com/${{ secrets.SERVERCHAN3_SENDKEY_2 }}.send"
+          CUSTOM_WEBHOOK_BODY_TEMPLATE: '{"title":$title_json,"desp":$content_json}'
           # 资金流等基本面取数超时预算（默认 8s/8s）放大，降低超时降级概率
           FUNDAMENTAL_STAGE_TIMEOUT_SECONDS: '300'
           FUNDAMENTAL_FETCH_TIMEOUT_SECONDS: '120'
